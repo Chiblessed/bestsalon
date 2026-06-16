@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Suki's — Hair That Finally Feels Like You</title>
+<meta name="description" content="Five award-winning Suki's salons across Vancouver & Victoria. Precision cuts, lived-in colour, and stylists who actually listen."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --red:#D72638;
+  --red-deep:#A81B2A;
+  --ink:#111111;
+  --cream:#F6F1EA;
+  --paper:#FBF8F4;
+  --muted:#6b6660;
+  --sand:#E8DFD3;
+  --shadow:0 30px 80px -30px rgba(17,17,17,.35);
+  --serif:'Fraunces', serif;
+  --sans:'Bricolage Grotesque', system-ui, sans-serif;
+  --hand:'Caveat', cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+.eyebrow{font-family:var(--hand);color:var(--red);font-size:1.4rem;letter-spacing:.5px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;line-height:1}
+h2{font-size:clamp(2.2rem,5vw,4.5rem)}
+h2 em{font-style:italic;color:var(--red);font-weight:400}
+p{line-height:1.6;color:var(--muted);font-size:1.05rem}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 32px;transition:.4s;backdrop-filter:blur(0)}
+.nav.scrolled{background:rgba(251,248,244,.85);backdrop-filter:blur(18px);box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.logo{font-family:var(--serif);font-style:italic;font-weight:700;font-size:1.8rem}
+.logo span{color:var(--red)}
+.nav ul{display:flex;gap:32px;list-style:none}
+.nav ul a{font-size:.95rem;font-weight:500;position:relative}
+.nav ul a::after{content:'';position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--red);transition:.3s}
+.nav ul a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;background:var(--ink);color:var(--cream);border-radius:999px;font-weight:600;font-size:.95rem;transition:.3s;border:none;cursor:pointer}
+.btn:hover{background:var(--red);transform:translateY(-2px)}
+.btn.red{background:var(--red)}
+.btn.red:hover{background:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--cream)}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;padding:140px 28px 80px;max-width:1280px;margin:0 auto}
+.hero-title{font-size:clamp(3rem,8vw,7.5rem);line-height:.92;font-weight:700}
+.hero-title em{font-style:italic;color:var(--red);font-weight:400}
+.hero-title .word{display:inline-block;overflow:hidden}
+.hero-title .word span{display:inline-block}
+.hero-sub{margin:28px 0 36px;max-width:520px;font-size:1.15rem}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-vis{position:relative;height:580px}
+.hero-vis .card{position:absolute;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-vis .c1{width:62%;height:80%;top:0;right:0;background:url('https://images.squarespace-cdn.com/content/v1/5c91266a7d0c9131a0d7fda7/d2d2179d-95e9-4715-bdd2-7fb484acff4c/Suki%27s_2025_10_300054-Edit.jpg?format=1000w') center/cover}
+.hero-vis .c2{width:48%;height:50%;bottom:0;left:0;background:url('https://images.squarespace-cdn.com/content/v1/5c91266a7d0c9131a0d7fda7/6ce4ea44-19a7-4404-a85f-019e7c96ecc9/Suki%27s_2025_10_302463-Edit.jpg?format=1000w') center/cover}
+.hero-vis .badge{position:absolute;bottom:18%;right:-10px;background:var(--red);color:var(--cream);padding:18px 22px;border-radius:18px;font-family:var(--hand);font-size:1.5rem;line-height:1.1;transform:rotate(-6deg);z-index:3;box-shadow:var(--shadow)}
+.hero-vis .star{position:absolute;top:-20px;left:55%;width:80px;height:80px;background:var(--ink);color:var(--cream);border-radius:50%;display:grid;place-items:center;font-family:var(--hand);font-size:1.1rem;text-align:center;line-height:1;padding:6px}
+.scroll-cue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue::after{content:'';display:block;width:1px;height:36px;background:var(--ink);margin:10px auto 0;animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* MARQUEE STRIP */
+.strip{background:var(--ink);color:var(--cream);padding:22px 0;overflow:hidden;border-top:1px solid #222;border-bottom:1px solid #222}
+.strip-track{display:flex;gap:60px;white-space:nowrap;animation:scroll 30s linear infinite;font-family:var(--serif);font-style:italic;font-size:1.6rem}
+.strip-track span{display:inline-flex;align-items:center;gap:60px}
+.strip-track span::after{content:'✦';color:var(--red);font-style:normal}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* PAIN/PROMISE */
+.pain{padding:120px 0;background:var(--cream)}
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.pain h2{margin-bottom:24px}
+.pain-list{display:grid;gap:18px;margin-top:40px}
+.pain-item{display:flex;gap:18px;padding:22px;background:var(--paper);border-radius:18px;border:1px solid rgba(0,0,0,.05);transition:.3s}
+.pain-item:hover{transform:translateX(6px);border-color:var(--red)}
+.pain-item .num{font-family:var(--serif);font-style:italic;font-size:2rem;color:var(--red);line-height:1}
+.pain-item h4{font-family:var(--sans);font-size:1.05rem;margin-bottom:4px}
+.pain-item p{font-size:.95rem}
+
+/* SERVICES */
+.services{padding:140px 0;background:var(--paper)}
+.svc-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:60px;gap:40px;flex-wrap:wrap}
+.svc-head p{max-width:420px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc-card{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;cursor:pointer}
+.svc-card .bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s ease}
+.svc-card:hover .bg{transform:scale(1.08)}
+.svc-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(17,17,17,.85),transparent 55%)}
+.svc-card .meta{position:absolute;bottom:24px;left:24px;right:24px;z-index:2;color:var(--cream)}
+.svc-card .meta h3{font-size:1.8rem;margin-bottom:6px}
+.svc-card .meta p{color:rgba(255,255,255,.8);font-size:.92rem}
+.svc-card .tag{position:absolute;top:18px;left:18px;background:var(--cream);color:var(--ink);padding:6px 14px;border-radius:999px;font-size:.78rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;z-index:2}
+
+/* LOCATIONS */
+.loc{padding:140px 0;background:var(--ink);color:var(--cream);position:relative;overflow:hidden}
+.loc h2{color:var(--cream)}
+.loc h2 em{color:var(--red)}
+.loc p{color:rgba(246,241,234,.7)}
+.loc-head{text-align:center;max-width:680px;margin:0 auto 70px}
+.loc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.loc-card{padding:32px 22px;border:1px solid rgba(255,255,255,.12);border-radius:20px;transition:.4s;cursor:pointer;position:relative;overflow:hidden}
+.loc-card::before{content:'';position:absolute;inset:0;background:var(--red);transform:translateY(100%);transition:transform .5s}
+.loc-card:hover::before{transform:translateY(0)}
+.loc-card>*{position:relative;z-index:2}
+.loc-card h4{font-family:var(--serif);font-size:1.4rem;margin-bottom:8px;font-style:italic}
+.loc-card .addr{font-size:.88rem;color:rgba(255,255,255,.6);margin-bottom:18px}
+.loc-card:hover .addr{color:rgba(255,255,255,.9)}
+.loc-card .arrow{display:inline-block;transition:.3s}
+.loc-card:hover .arrow{transform:translateX(6px)}
+
+/* TESTIMONIALS */
+.testi{padding:140px 0;background:var(--cream);position:relative;overflow:hidden}
+.testi-head{text-align:center;max-width:700px;margin:0 auto 70px}
+.testi-row{display:flex;gap:24px;width:max-content;margin-bottom:24px}
+.testi-row.r1{animation:tmar1 50s linear infinite}
+.testi-row.r2{animation:tmar2 55s linear infinite}
+@keyframes tmar1{to{transform:translateX(-50%)}}
+@keyframes tmar2{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.testi-card{flex:0 0 380px;background:var(--paper);border-radius:22px;padding:32px;border:1px solid rgba(0,0,0,.06)}
+.testi-card .stars{color:var(--red);margin-bottom:14px;letter-spacing:2px}
+.testi-card blockquote{font-family:var(--serif);font-size:1.15rem;line-height:1.45;color:var(--ink);margin-bottom:20px}
+.testi-card .who{display:flex;align-items:center;gap:12px;font-size:.9rem}
+.testi-card .avatar{width:44px;height:44px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:var(--red)}
+.testi-mask{position:absolute;top:0;bottom:0;width:18%;z-index:5;pointer-events:none}
+.testi-mask.l{left:0;background:linear-gradient(to right,var(--cream) 20%,transparent)}
+.testi-mask.r{right:0;background:linear-gradient(to left,var(--cream) 20%,transparent)}
+.testi-wrap{position:relative}
+
+/* ACADEMY */
+.academy{padding:140px 0;background:var(--paper)}
+.academy-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.acad-vis{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:url('https://images.squarespace-cdn.com/content/v1/5c91266a7d0c9131a0d7fda7/3ce00be6-b32c-4d6f-b5d6-20e8fa7649b0/Suki%27s_2025_10_300149-Edit-2.jpg?format=1500w') center/cover}
+.acad-vis .sticker{position:absolute;top:30px;right:30px;width:140px;height:140px;background:var(--red);color:var(--cream);border-radius:50%;display:grid;place-items:center;text-align:center;font-family:var(--hand);font-size:1.2rem;line-height:1.1;padding:18px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* CTA */
+.cta{padding:120px 28px;background:var(--red);color:var(--cream);text-align:center;position:relative;overflow:hidden}
+.cta h2{color:var(--cream);font-size:clamp(2.5rem,7vw,6rem)}
+.cta h2 em{color:var(--ink)}
+.cta p{color:rgba(255,255,255,.85);max-width:520px;margin:24px auto 36px}
+.cta .btn{background:var(--cream);color:var(--ink)}
+.cta .btn:hover{background:var(--ink);color:var(--cream)}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--cream);padding:80px 28px 40px}
+.foot-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+.foot-grid h5{font-family:var(--serif);font-style:italic;margin-bottom:18px;font-size:1.1rem}
+.foot-grid a{display:block;padding:6px 0;color:rgba(255,255,255,.6);font-size:.9rem;transition:.2s}
+.foot-grid a:hover{color:var(--red)}
+.foot-bot{max-width:1280px;margin:0 auto;border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;font-size:.85rem;color:rgba(255,255,255,.5)}
+
+/* FLOATING WIDGETS */
+.fab{position:fixed;right:24px;z-index:60;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:.3s;border:none}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:28px;height:28px}
+.fab-wa{bottom:160px;background:#25D366}
+.fab-chat{bottom:24px;background:var(--ink);color:var(--cream)}
+.fab-book{bottom:92px;background:var(--red);color:var(--cream)}
+.fab-book .lbl{position:absolute;right:70px;background:var(--ink);color:var(--cream);padding:8px 14px;border-radius:8px;font-size:.8rem;white-space:nowrap;opacity:0;transform:translateX(8px);pointer-events:none;transition:.3s}
+.fab:hover .lbl{opacity:1;transform:translateX(0)}
+
+.popup{position:fixed;right:24px;width:340px;background:var(--paper);border-radius:20px;box-shadow:0 30px 60px rgba(0,0,0,.25);padding:22px;z-index:65;opacity:0;visibility:hidden;transform:translateY(20px);transition:.4s;border:1px solid rgba(0,0,0,.06)}
+.popup.show{opacity:1;visibility:visible;transform:translateY(0)}
+.popup-wa{bottom:230px}
+.popup-chat{bottom:94px;width:360px}
+.popup-book{bottom:160px}
+.popup h4{font-family:var(--serif);font-size:1.3rem;margin-bottom:6px}
+.popup p{font-size:.9rem;margin-bottom:14px}
+.popup .close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--muted)}
+.popup input,.popup select,.popup textarea{width:100%;padding:11px 14px;border:1px solid rgba(0,0,0,.12);border-radius:10px;font-family:inherit;font-size:.9rem;margin-bottom:10px;background:#fff}
+.popup .btn{width:100%;justify-content:center}
+.chat-body{height:240px;background:var(--cream);border-radius:12px;padding:14px;overflow-y:auto;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.bubble{padding:10px 14px;border-radius:14px;font-size:.88rem;max-width:80%}
+.bubble.them{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.bubble.me{background:var(--red);color:var(--cream);align-self:flex-end;border-bottom-right-radius:4px}
+.chat-input{display:flex;gap:8px}
+.chat-input input{margin:0;flex:1}
+.chat-input button{padding:0 16px;background:var(--ink);color:var(--cream);border:none;border-radius:10px;cursor:pointer;font-size:.85rem}
+
+/* Booking ribbon teaser */
+.teaser{position:fixed;left:24px;bottom:24px;background:var(--ink);color:var(--cream);padding:14px 18px;border-radius:14px;display:flex;gap:12px;align-items:center;z-index:60;max-width:280px;opacity:0;transform:translateY(20px);transition:.5s;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.teaser.show{opacity:1;transform:translateY(0)}
+.teaser .dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 var(--red);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(215,38,56,.7)}70%{box-shadow:0 0 0 14px rgba(215,38,56,0)}}
+.teaser p{color:var(--cream);font-size:.85rem;margin:0;line-height:1.3}
+.teaser button{background:none;border:none;color:var(--cream);margin-left:auto;cursor:pointer;opacity:.6}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(40px)}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:120px}
+  .hero-vis{height:420px}
+  .pain-grid,.academy-grid{grid-template-columns:1fr;gap:40px}
+  .svc-grid{grid-template-columns:1fr}
+  .loc-grid{grid-template-columns:1fr 1fr}
+  .nav ul{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:30px}
+  .popup{width:calc(100vw - 48px)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="logo">Suki<span>'s</span></a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#academy">Academy</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+  </ul>
+  <button class="btn red" onclick="openPopup('book')">Book Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="eyebrow reveal">Vancouver & Victoria · since 1972</div>
+    <h1 class="hero-title" id="heroTitle">
+      Hair that <em>finally</em><br/>feels like <em>you.</em>
+    </h1>
+    <p class="hero-sub reveal">Tired of leaving the salon looking like someone else's Pinterest board? Our stylists actually listen, then translate "I want something different but not too different" into a cut you'll love at week six, not just week one.</p>
+    <div class="hero-cta reveal">
+      <button class="btn red" onclick="openPopup('book')">Book your chair →</button>
+      <a class="btn ghost" href="#services">See what we do</a>
+    </div>
+  </div>
+  <div class="hero-vis">
+    <div class="card c1" id="c1"></div>
+    <div class="card c2" id="c2"></div>
+    <div class="badge" id="badge">Walk in nervous.<br/>Walk out <em>obsessed.</em></div>
+    <div class="star" id="star">Awarded<br/>4× NAHA</div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-track">
+    <span>Precision Cuts</span><span>Lived-in Colour</span><span>Balayage</span><span>Bridal</span><span>Curl Specialists</span><span>Extensions</span><span>Treatments</span>
+    <span>Precision Cuts</span><span>Lived-in Colour</span><span>Balayage</span><span>Bridal</span><span>Curl Specialists</span><span>Extensions</span><span>Treatments</span>
+  </div>
+</div>
+
+<!-- PAIN -->
+<section class="pain">
+  <div class="wrap pain-grid">
+    <div class="reveal">
+      <div class="eyebrow">We hear you</div>
+      <h2>You don't want <em>another</em><br/>haircut horror story.</h2>
+      <p style="margin-top:20px;max-width:460px">You've explained it three times. You've shown the photo. You've crossed your fingers. And still, you leave with the wrong length, a tone you didn't ask for, or that "fresh-cut" guilt. Let's just… not do that again.</p>
+    </div>
+    <div class="pain-list">
+      <div class="pain-item reveal"><div class="num">01</div><div><h4>"They never listen."</h4><p>Every appointment starts with a real 15-minute consult. We talk lifestyle, routine, time you actually spend on hair.</p></div></div>
+      <div class="pain-item reveal"><div class="num">02</div><div><h4>"My colour fades in two weeks."</h4><p>We use lived-in techniques and pro-grade KMS toners that grow out softly, built for real life, not just photo day.</p></div></div>
+      <div class="pain-item reveal"><div class="num">03</div><div><h4>"I can never style it at home."</h4><p>Every cut comes with a 5-minute lesson. You leave knowing exactly how to recreate it on a Tuesday morning.</p></div></div>
+      <div class="pain-item reveal"><div class="num">04</div><div><h4>"It always costs more than quoted."</h4><p>Transparent pricing up front. No surprise add-ons at the till. Ever.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="svc-head">
+      <div class="reveal">
+        <div class="eyebrow">What we do</div>
+        <h2>Three things,<br/>done <em>obsessively</em> well.</h2>
+      </div>
+      <p class="reveal">No menu of 47 services you don't understand. Just the work we've been perfecting for 50+ years, and the products to make it last.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <div class="bg" style="background-image:url('https://images.squarespace-cdn.com/content/v1/5c91266a7d0c9131a0d7fda7/d2d2179d-95e9-4715-bdd2-7fb484acff4c/Suki%27s_2025_10_300054-Edit.jpg?format=1000w')"></div>
+        <div class="tag">Cuts</div>
+        <div class="meta"><h3>Precision Cuts</h3><p>Engineered to fall right whether you blow-dry or air-dry. Shape that holds for 8+ weeks.</p></div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="bg" style="background-image:url('https://images.squarespace-cdn.com/content/v1/5c91266a7d0c9131a0d7fda7/6ce4ea44-19a7-4404-a85f-019e7c96ecc9/Suki%27s_2025_10_302463-Edit.jpg?format=1000w')"></div>
+        <div class="tag">Colour</div>
+        <div class="meta"><h3>Lived-in Colour</h3><p>Balayage, foilyage, dimensional brunettes. Grows out soft, fewer root touch-ups, more weekends back.</p></div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="bg" style="background-image:url('https://images.squarespace-cdn.com/content/v1/5c91266a7d0c9131a0d7fda7/3ce00be6-b32c-4d6f-b5d6-20e8fa7649b0/Suki%27s_2025_10_300149-Edit-2.jpg?format=1000w')"></div>
+        <div class="tag">Care</div>
+        <div class="meta"><h3>Bond & Gloss</h3><p>In-salon treatments that actually change how your hair feels, not just how it smells walking out.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="loc" id="locations">
+  <div class="wrap">
+    <div class="loc-head reveal">
+      <div class="eyebrow">Five chairs, one standard</div>
+      <h2>Find a Suki's <em>near you.</em></h2>
+      <p style="margin-top:18px">From a 9 a.m. work-day touch-up downtown to a Saturday colour transformation in Victoria, there's a Suki's that fits your life.</p>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-card reveal"><h4>Downtown</h4><p class="addr">1030 W Georgia St<br/>Vancouver</p><span class="arrow">Book →</span></div>
+      <div class="loc-card reveal"><h4>First Avenue</h4><p class="addr">1805 W 1st Ave<br/>Vancouver</p><span class="arrow">Book →</span></div>
+      <div class="loc-card reveal"><h4>South Granville</h4><p class="addr">3157 Granville St<br/>Vancouver</p><span class="arrow">Book →</span></div>
+      <div class="loc-card reveal"><h4>Morgan Crossing</h4><p class="addr">15785 Croydon Dr<br/>Surrey</p><span class="arrow">Book →</span></div>
+      <div class="loc-card reveal"><h4>Victoria</h4><p class="addr">561 Johnson St<br/>Victoria</p><span class="arrow">Book →</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi" id="testimonials">
+  <div class="testi-head reveal">
+    <div class="eyebrow">Real chairs, real people</div>
+    <h2>The reviews we <em>didn't</em> have to ask for.</h2>
+  </div>
+  <div class="testi-wrap">
+    <div class="testi-mask l"></div>
+    <div class="testi-mask r"></div>
+    <div class="testi-row r1">
+      <div class="testi-card"><div class="stars">★★★★★</div><blockquote>"I cried (the good kind). First time in 10 years a stylist actually understood my curls."</blockquote><div class="who"><div class="avatar">M</div><div><strong>Maya R.</strong><br/><span style="color:var(--muted)">South Granville</span></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><blockquote>"Showed up dreading my grow-out. Left wondering why I waited so long. Worth every dollar."</blockquote><div class="who"><div class="avatar">J</div><div><strong>Jenna T.</strong><br/><span style="color:var(--muted)">Downtown</span></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><blockquote>"My colour still looks expensive eight weeks in. That's never happened to me before."</blockquote><div class="who"><div class="avatar">A</div><div><strong>Aimee L.</strong><br/><span style="color:var(--muted)">First Avenue</span></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><blockquote>"They taught me to style it in five minutes. Game changer for a tired mom of two."</blockquote><div class="who"><div class="avatar">S</div><div><strong>Sophie B.</strong><br/><span style="color:var(--muted)">Morgan Crossing</span></div></div></div>
+      <!-- duplicate for loop -->
+      <div class="testi-card"><div class="stars">★★★★★</div><blockquote>"I cried (the good kind). First time in 10 years a stylist actually understood my curls."</blockquote><div class="who"><div class="avatar">M</div><div><strong>Maya R.</strong><br/><span style="color:var(--muted)">South Granville</span></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><blockquote>"Showed up dreading my grow-out. Left wondering why I waited so long. Worth every dollar."</blockquote><div class="who"><div class="avatar">J</div><div><strong>Jenna T.</strong><br/><span style="color:var(--muted)">Downtown</span></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><blockquote>"My colour still looks expensive eight weeks in. That's never happened to me before."</blockquote><div class="who"><div class="avatar">A</div><div><strong>Aimee L.</strong><br/><span style="color:var(--muted)">First Avenue</span></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><blockquote>"They taught me to style it in five minutes. Game changer for a tired mom of two."</blockquote><div class="who"><div class="avatar">S</div><div><strong>Sophie B.</strong><br/><span style="color:var(--muted)">Morgan Crossing</span></div></div></div>
+    </div>
+    <div class="testi-row r2">
+      <div class="testi-card"><div class="stars">★★★★★</div><blockquote>"Booked a 'trim,' got a transformation. My partner literally did a double take at the door."</blockquote><div class="who"><div class="avatar">D</div><div><strong>Danielle K.</strong><br/><span style="color:var(--muted)">Victoria</span></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><blockquote>"I'd been to four salons since moving here. This is the only one I'm going back to."</blockquote><div class="who"><div class="avatar">P</div><div><strong>Priya N.</strong><br/><span style="color:var(--muted)">Downtown</span></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><blockquote>"The consultation alone was better than entire appointments elsewhere. They actually care."</blockquote><div class="who"><div class="avatar">E</div><div><strong>Elena W.</strong><br/><span style="color:var(--muted)">South Granville</span></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><blockquote>"My fine hair has body for the first time. I don't know what witchcraft this is."</blockquote><div class="who"><div class="avatar">R</div><div><strong>Rachel O.</strong><br/><span style="color:var(--muted)">First Avenue</span></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><blockquote>"Booked a 'trim,' got a transformation. My partner literally did a double take at the door."</blockquote><div class="who"><div class="avatar">D</div><div><strong>Danielle K.</strong><br/><span style="color:var(--muted)">Victoria</span></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><blockquote>"I'd been to four salons since moving here. This is the only one I'm going back to."</blockquote><div class="who"><div class="avatar">P</div><div><strong>Priya N.</strong><br/><span style="color:var(--muted)">Downtown</span></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><blockquote>"The consultation alone was better than entire appointments elsewhere. They actually care."</blockquote><div class="who"><div class="avatar">E</div><div><strong>Elena W.</strong><br/><span style="color:var(--muted)">South Granville</span></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><blockquote>"My fine hair has body for the first time. I don't know what witchcraft this is."</blockquote><div class="who"><div class="avatar">R</div><div><strong>Rachel O.</strong><br/><span style="color:var(--muted)">First Avenue</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMY -->
+<section class="academy" id="academy">
+  <div class="wrap academy-grid">
+    <div class="acad-vis reveal"><div class="sticker">Train with<br/>the best ✦</div></div>
+    <div class="reveal">
+      <div class="eyebrow">Suki's Academy</div>
+      <h2>For stylists who refuse to <em>plateau.</em></h2>
+      <p style="margin:24px 0">You finished school, you're behind the chair, but the growth has stalled. Our award-winning educators, the same ones competing at NAHA, teach the technical precision and confidence that turn good stylists into the ones clients request by name.</p>
+      <ul style="list-style:none;display:grid;gap:10px;margin-bottom:28px">
+        <li style="display:flex;gap:10px;align-items:center"><span style="color:var(--red);font-weight:700">✦</span> Cutting & colour intensives</li>
+        <li style="display:flex;gap:10px;align-items:center"><span style="color:var(--red);font-weight:700">✦</span> 1:1 mentorship pathways</li>
+        <li style="display:flex;gap:10px;align-items:center"><span style="color:var(--red);font-weight:700">✦</span> Industry-recognized certification</li>
+      </ul>
+      <a href="#" class="btn">Explore the academy</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="eyebrow reveal" style="color:rgba(255,255,255,.8)">Ready when you are</div>
+  <h2 class="reveal">Your next favourite haircut <em>starts here.</em></h2>
+  <p class="reveal">Book in under 60 seconds. Pick your salon, your stylist, your time, we'll handle the rest (and the consult, and the coffee).</p>
+  <button class="btn reveal" onclick="openPopup('book')">Book my chair →</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="logo" style="color:var(--cream);font-size:2rem;margin-bottom:14px">Suki<span style="color:var(--red)">'s</span></div>
+      <p style="color:rgba(255,255,255,.6);max-width:300px">Five premier salons across British Columbia. Award-winning since 1972.</p>
+    </div>
+    <div><h5>Salons</h5><a>Downtown</a><a>First Avenue</a><a>South Granville</a><a>Morgan Crossing</a><a>Victoria</a></div>
+    <div><h5>Explore</h5><a>Services</a><a>Academy</a><a>Shop</a><a>Become a Model</a></div>
+    <div><h5>Contact</h5><a>hello@sukis.com</a><a>+1 604 000 0000</a><a>Instagram</a></div>
+  </div>
+  <div class="foot-bot"><span>© 2026 Suki's Salons</span><span>Built with care in Vancouver</span></div>
+</footer>
+
+<!-- FLOATING WIDGETS -->
+<button class="fab fab-wa" onclick="openPopup('wa')" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+</button>
+<button class="fab fab-book" onclick="openPopup('book')" aria-label="Book">
+  <span class="lbl">Book an appointment</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M8 2v4M16 2v4M3 10h18M5 6h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z"/></svg>
+</button>
+<button class="fab fab-chat" onclick="openPopup('chat')" aria-label="Chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z"/></svg>
+</button>
+
+<!-- POPUPS -->
+<div class="popup popup-wa" id="popup-wa">
+  <button class="close" onclick="closePopup('wa')">×</button>
+  <h4>Chat on WhatsApp </h4>
+  <p>Hi! We usually reply within a few minutes during opening hours.</p>
+  <a class="btn red" href="https://wa.me/16040000000" target="_blank" style="width:100%;justify-content:center">Start conversation →</a>
+</div>
+
+<div class="popup popup-book" id="popup-book">
+  <button class="close" onclick="closePopup('book')">×</button>
+  <h4>Book your chair</h4>
+  <p>Quick & easy, under 60 seconds.</p>
+  <select><option>Choose location</option><option>Downtown</option><option>First Avenue</option><option>South Granville</option><option>Morgan Crossing</option><option>Victoria</option></select>
+  <select><option>Service</option><option>Precision Cut</option><option>Lived-in Colour</option><option>Treatment</option></select>
+  <input type="text" placeholder="Your name"/>
+  <input type="tel" placeholder="Phone"/>
+  <button class="btn red" onclick="alert('Thanks! We\'ll text you to confirm.');closePopup('book')">Request booking →</button>
+</div>
+
+<div class="popup popup-chat" id="popup-chat">
+  <button class="close" onclick="closePopup('chat')">×</button>
+  <h4>Suki's Concierge</h4>
+  <p>Ask anything, services, pricing, availability.</p>
+  <div class="chat-body" id="chatBody">
+    <div class="bubble them">Hi there, How can we help you today?</div>
+  </div>
+  <div class="chat-input">
+    <input id="chatInput" placeholder="Type a message..."/>
+    <button onclick="sendChat()">Send</button>
+  </div>
+</div>
+
+<!-- BOOKING TEASER -->
+<div class="teaser" id="teaser">
+  <div class="dot"></div>
+  <p><strong>3 chairs open</strong> this weekend at Downtown</p>
+  <button onclick="document.getElementById('teaser').classList.remove('show')">×</button>
+</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// NAV scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+
+// Hero entrance
+const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+tl.from('.eyebrow',{y:20,opacity:0,duration:.7})
+  .from('#heroTitle',{y:60,opacity:0,duration:1},'-=.3')
+  .from('.hero-sub',{y:30,opacity:0,duration:.7},'-=.5')
+  .from('.hero-cta',{y:30,opacity:0,duration:.6},'-=.4')
+  .from('#c1',{y:80,opacity:0,scale:.95,duration:1},'-=.8')
+  .from('#c2',{x:-40,opacity:0,duration:.9},'-=.7')
+  .from('#badge',{scale:0,rotation:-30,opacity:0,duration:.6,ease:'back.out(2)'},'-=.5')
+  .from('#star',{scale:0,opacity:0,duration:.6,ease:'back.out(2)'},'-=.4');
+
+// Floating star spin
+gsap.to('#star',{rotation:360,duration:24,repeat:-1,ease:'none'});
+
+// Parallax hero
+document.querySelector('.hero-vis').addEventListener('mousemove',e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  gsap.to('#c1',{x:x*20,y:y*20,duration:.8});
+  gsap.to('#c2',{x:x*-25,y:y*-20,duration:.9});
+  gsap.to('#badge',{x:x*30,y:y*30,duration:1});
+});
+
+// Reveal on scroll
+gsap.utils.toArray('.reveal').forEach(el=>{
+  gsap.to(el,{opacity:1,y:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%'}});
+});
+
+// Section heading subtle scale
+gsap.utils.toArray('h2').forEach(h=>{
+  gsap.from(h,{letterSpacing:'.02em',duration:1.2,scrollTrigger:{trigger:h,start:'top 80%'}});
+});
+
+// Location card stagger
+gsap.from('.loc-card',{y:40,opacity:0,duration:.7,stagger:.08,scrollTrigger:{trigger:'.loc-grid',start:'top 80%'}});
+
+// Strip pause on hover
+document.querySelector('.strip').addEventListener('mouseenter',e=>e.currentTarget.querySelector('.strip-track').style.animationPlayState='paused');
+document.querySelector('.strip').addEventListener('mouseleave',e=>e.currentTarget.querySelector('.strip-track').style.animationPlayState='running');
+
+// Popups
+function openPopup(id){
+  ['wa','book','chat'].forEach(k=>document.getElementById('popup-'+k).classList.remove('show'));
+  document.getElementById('popup-'+id).classList.add('show');
+}
+function closePopup(id){document.getElementById('popup-'+id).classList.remove('show')}
+
+// Auto teaser
+setTimeout(()=>document.getElementById('teaser').classList.add('show'),4000);
+
+// Chat
+function sendChat(){
+  const inp=document.getElementById('chatInput');
+  const body=document.getElementById('chatBody');
+  if(!inp.value.trim())return;
+  const m=document.createElement('div');m.className='bubble me';m.textContent=inp.value;body.appendChild(m);
+  inp.value='';body.scrollTop=body.scrollHeight;
+  setTimeout(()=>{
+    const r=document.createElement('div');r.className='bubble them';
+    r.textContent="Thanks! A stylist will text you back shortly, meanwhile feel free to book online";
+    body.appendChild(r);body.scrollTop=body.scrollHeight;
+  },900);
+}
+document.getElementById('chatInput').addEventListener('keypress',e=>{if(e.key==='Enter')sendChat()});
+</script>
+</body>
+</html>
